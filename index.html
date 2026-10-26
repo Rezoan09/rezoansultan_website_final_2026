@@ -114,6 +114,23 @@
   .project-link-github:hover { border-color: var(--green); background: var(--green-faint); }
   .project-link-soon { font-family: 'Share Tech Mono', monospace; font-size: 0.65rem; letter-spacing: 0.08em; color: var(--grey); border: 1px solid rgba(255,255,255,0.08); padding: 0.4rem 1rem; text-transform: uppercase; display: inline-block; cursor: default; }
 
+
+  /* RESEARCH & PUBLICATIONS */
+  #research { background: linear-gradient(180deg, transparent 0%, rgba(0,255,106,0.02) 50%, transparent 100%); }
+  .research-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 4rem; }
+  .pub-card { border: 1px solid var(--border); padding: 2rem 2.2rem; background: var(--card-bg); transition: all 0.3s; display: flex; flex-direction: column; gap: 0.9rem; }
+  .pub-card:hover { border-color: var(--green); background: rgba(0,255,106,0.07); }
+  .pub-type { font-family: 'Share Tech Mono', monospace; font-size: 0.6rem; letter-spacing: 0.18em; color: var(--green); text-transform: uppercase; background: rgba(0,255,106,0.08); border: 1px solid rgba(0,255,106,0.2); padding: 0.2rem 0.7rem; display: inline-block; width: fit-content; }
+  .pub-title { font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--white); line-height: 1.4; }
+  .pub-venue { font-family: 'Share Tech Mono', monospace; font-size: 0.68rem; color: var(--green); letter-spacing: 0.06em; }
+  .pub-authors { font-family: 'Rajdhani', sans-serif; font-size: 0.88rem; color: var(--grey-light); line-height: 1.5; }
+  .pub-desc { font-size: 0.88rem; color: var(--grey-light); line-height: 1.7; }
+  .pub-card-wide { grid-column: span 2; }
+  @media (max-width: 900px) {
+    .research-grid { grid-template-columns: 1fr; }
+    .pub-card-wide { grid-column: span 1; }
+  }
+
   /* SKILLS */
   #skills { background: linear-gradient(180deg, transparent, rgba(0,255,106,0.025), transparent); }
   .skills-layout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
@@ -253,7 +270,6 @@
 
     /* PROJECTS */
     .projects-grid { grid-template-columns: 1fr; }
-    .project-card[style*="grid-column: span 3"] { grid-column: span 1 !important; display: flex !important; flex-direction: column !important; }
 
     /* SKILLS */
     .skills-layout { grid-template-columns: 1fr; }
@@ -293,6 +309,7 @@
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#experience">Experience</a></li>
+    <li><a href="#research">Research</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#education">Education</a></li>
@@ -308,6 +325,7 @@
 <div class="mobile-menu" id="mobileMenu">
   <a href="#about" class="mobile-nav-link">About</a>
   <a href="#experience" class="mobile-nav-link">Experience</a>
+  <a href="#research" class="mobile-nav-link">Research</a>
   <a href="#projects" class="mobile-nav-link">Projects</a>
   <a href="#skills" class="mobile-nav-link">Skills</a>
   <a href="#education" class="mobile-nav-link">Education</a>
@@ -320,7 +338,7 @@
   <div>
     <p class="hero-tag">Ph.D. Researcher · AI Engineer · Builder</p>
     <h1 class="hero-h1">Building<br><span class="accent">Intelligent</span><br>Systems</h1>
-    <p class="hero-sub">AI engineering graduate researcher specializing in agentic LLM systems, computer vision pipelines, and production-ready ML. NSF Research Trainee 2026.</p>
+    <p class="hero-sub">Ph.D. candidate building production-ready agentic AI · trustworthy-AI evaluation · physics-informed geohazard ML. NSF Research Trainee 2026. Two papers accepted (AGU26, TRB 2027).</p>
     <div class="hero-badges">
       <span class="badge">Cybersecurity</span>
       <span class="badge">Computer Vision</span>
@@ -335,9 +353,9 @@
       <a href="#contact" class="btn-ghost">Get in Touch</a>
     </div>
     <div class="hero-stats">
-      <div><div class="stat-num">15+</div><div class="stat-label">AI Projects</div></div>
+      <div><div class="stat-num">20+</div><div class="stat-label">AI Projects</div></div>
       <div><div class="stat-num">4+</div><div class="stat-label">Years Research</div></div>
-      <div><div class="stat-num">NSF</div><div class="stat-label">Trainee 2026</div></div>
+      <div><div class="stat-num">3</div><div class="stat-label">Papers Accepted</div></div>
     </div>
   </div>
   <div class="hero-image-wrap">
@@ -353,12 +371,12 @@
 <!-- ABOUT -->
 <section id="about">
   <p class="section-label reveal">About Me</p>
-  <h2 class="section-h2 reveal">From Supply Chain<br>to <span style="color:var(--green)">AI Research</span></h2>
+  <h2 class="section-h2 reveal">AI Engineering &amp;<br><span style="color:var(--green)">Research Impact</span></h2>
   <div class="about-layout">
     <div class="about-text reveal">
-      <p>I'm a Ph.D. researcher in Electrical & Computer Engineering at Morgan State University, building production-ready AI systems with Python and modern ML stacks. My journey began in supply chain analytics and evolved into a deep passion for intelligent, agentic systems.</p>
-      <p>I specialize in end-to-end AI deployment — from API orchestration and async processing pipelines to monitoring dashboards and UX handoff. I work across the full stack: vector databases, LLM tooling, computer vision, and real-time sensor systems.</p>
-      <p>Selected as an NSF Research Trainee in 2026, I bring both academic rigor and a builder's mindset to every project I take on.</p>
+      <p>I'm a Ph.D. candidate in Electrical &amp; Computer Engineering at Morgan State University and an NSF Research Trainee (2026). I build production-ready agentic AI systems — spanning LLM orchestration, RAG pipelines, trustworthy-AI evaluation, and edge-cloud cybersecurity.</p>
+      <p>My research bridges the lab and production: SHAP-grounded faithfulness evaluation of LLM explanations, physics-informed landslide early-warning ML from geotechnical sensors and LiDAR, and multi-agent SaaS with tool calling and async orchestration. Two papers accepted (AGU26, TRB 2027) with more in preparation.</p>
+      <p>I've shipped 20+ AI products end-to-end — from API design and vector retrieval to monitoring dashboards and UX handoff — and I'm the founder of Circuit Copilot, a free EE learning platform used by thousands of students.</p>
       <div style="margin-top:1.8rem; display:flex; gap:0.8rem; flex-wrap:wrap; align-items:center;">
         <a href="https://www.linkedin.com/in/rezoan-bin-sultan-bipu/" target="_blank" class="social-btn" title="LinkedIn">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
@@ -403,7 +421,16 @@
   <h2 class="section-h2 reveal">Research &<br>Professional Journey</h2>
   <div class="timeline reveal">
     <div class="timeline-item">
-      <div><div class="timeline-date">May 2025 – Present</div><div class="timeline-org">Safety21 NUTC</div><div class="timeline-loc">Pittsburgh, PA</div></div>
+      <div><div class="timeline-date">Jun – Aug 2026</div><div class="timeline-org">U.S. Dept of Transportation</div><div class="timeline-loc">Remote / Field</div></div>
+      <div><div class="timeline-role">Summer Research Intern</div><ul class="timeline-points">
+        <li>Developed a physics-informed instability-risk index (0–1) for rainfall-induced landslides from multi-depth soil-moisture sensors, enabling supervised ML without an observed failure event</li>
+        <li>Benchmarked XGBoost vs. LSTM, BiLSTM and TCN on an independent field dataset (Zhuji, China: 10 sensors, 432 records); XGBoost achieved R² = 0.70 and F1 = 0.77</li>
+        <li>Added a consumer-grade 940 nm LiDAR camera for periodic slope scans with M3C2 change detection, fused with the sensor-based risk index at a common decision layer</li>
+        <li>Lead author of two accepted papers: AGU26 poster (San Francisco, Dec 2026) and TRB 2027 Annual Meeting presentation</li>
+      </ul></div>
+    </div>
+    <div class="timeline-item">
+      <div><div class="timeline-date">May 2025 – Jul 2025</div><div class="timeline-org">Safety21 NUTC</div><div class="timeline-loc">Pittsburgh, PA</div></div>
       <div><div class="timeline-role">Research Intern</div><ul class="timeline-points">
         <li>Installing geotechnical sensors (soil moisture, water pressure, weather station) at a real-world highway landslide site for real-time risk monitoring</li>
         <li>Developing Python-based ML pipeline integrating real-time sensor data for early landslide detection and forecasting</li>
@@ -426,14 +453,49 @@
         <li>Supervised SQL database architecture for video data storage and management</li>
       </ul></div>
     </div>
-    <div class="timeline-item">
-      <div><div class="timeline-date">Mar 2019 – Aug 2021</div><div class="timeline-org">Navana LPG Ltd</div><div class="timeline-loc">Dhaka, Bangladesh</div></div>
-      <div><div class="timeline-role">Supply Chain Analyst</div><ul class="timeline-points">
-        <li>Streamlined inventory stock management using MS Excel and Oracle EBS</li>
-        <li>Applied data analytics to identify and resolve supply chain concerns, improving performance KPIs</li>
-        <li>Projected future inventory requirements and monitored compliance metrics</li>
-      </ul></div>
+
+  </div>
+</section>
+
+
+<!-- RESEARCH & PUBLICATIONS -->
+<section id="research">
+  <p class="section-label reveal">Research & Publications</p>
+  <h2 class="section-h2 reveal">Peer-Reviewed<br><span style="color:var(--green)">Research Output</span></h2>
+  <div class="research-grid reveal">
+
+    <div class="pub-card">
+      <span class="pub-type">✓ Accepted · Poster Presentation</span>
+      <div class="pub-title">Physics-Informed Hydrological Sensor-Driven Instability Prediction with ML/DL Benchmarking and Consumer-Grade LiDAR Monitoring for Rainfall-Induced Landslide Early Warning</div>
+      <div class="pub-venue">AGU Annual Meeting (AGU26) · San Francisco, CA · Dec 10, 2026 · Session NH43C</div>
+      <div class="pub-authors">R. Sultan (presenting author)</div>
+      <div class="pub-desc">A two-thread prototype framework: physics-informed risk indexing from multi-depth soil-moisture sensors + consumer-grade 940 nm LiDAR with M3C2 change detection, benchmarked against LSTM, BiLSTM and TCN on an independent field dataset.</div>
     </div>
+
+    <div class="pub-card">
+      <span class="pub-type">✓ Accepted · Conference Presentation</span>
+      <div class="pub-title">Physics-Informed Instability Risk Prediction for Rainfall-Induced Landslides: Multi-Depth Sensor Fusion with Classical and Deep Learning Benchmarking</div>
+      <div class="pub-venue">Transportation Research Board (TRB) 2027 Annual Meeting</div>
+      <div class="pub-authors">R. Sultan, C. Mushambo, Z. Sheng, K. Nyarko</div>
+      <div class="pub-desc">Multi-depth sensor fusion with XGBoost, LSTM and ablation studies on sensor placement. XGBoost reached R² = 0.70 and F1 = 0.77 on an independent field dataset; mid-depth (~30 cm) sensors proved most critical.</div>
+    </div>
+
+    <div class="pub-card">
+      <span class="pub-type">✓ Accepted · Conference Proceedings</span>
+      <div class="pub-title">Fairness-Aware Credit Risk Modeling with SHAP Explainability and Demographic Fairness Audit</div>
+      <div class="pub-venue">National HBCU Blockchain, FinTech & AI Conference · 2026</div>
+      <div class="pub-authors">R. Sultan, M. Hossain</div>
+      <div class="pub-desc">XGBoost credit scoring with SHAP explainability and group-aware threshold mitigation on the UCI Default of Credit Card Clients dataset. Group-aware mitigation nearly eliminated the education-based false-positive-rate disparity.</div>
+    </div>
+
+    <div class="pub-card">
+      <span class="pub-type">📝 In Preparation</span>
+      <div class="pub-title">AI-CyberCheck: Faithfulness Evaluation of LLM Explanations Grounded in SHAP Attributions</div>
+      <div class="pub-venue">Full paper in preparation</div>
+      <div class="pub-authors">R. Sultan et al.</div>
+      <div class="pub-desc">Standard faithfulness metrics showed perfect scores (feature-overlap F1 = 1.0, fabrication rate = 0.0), yet 88.4–97.5% of LLM narratives exhibited explanation overreach across three models (N = 398). A new faithfulness evaluation framework for SHAP-grounded AI explanations.</div>
+    </div>
+
   </div>
 </section>
 
@@ -525,24 +587,47 @@
       </div>
     </div>
 
-    <div class="project-card" style="grid-column: span 3; display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start;">
-      <div class="project-num" style="font-size:3rem;">07</div>
-      <div style="display:flex; flex-direction:column; height:100%;">
-        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:0.7rem; flex-wrap:wrap;">
-          <div class="project-title" style="margin:0;">BCIB: Benchmarking Code-Mixed Bengali Instruction Following in LLMs</div>
-          <span style="font-family:'Share Tech Mono',monospace; font-size:0.6rem; letter-spacing:0.12em; color:var(--green); background:rgba(0,255,106,0.1); border:1px solid rgba(0,255,106,0.25); padding:0.25rem 0.7rem; white-space:nowrap;">Research · In Development</span>
-        </div>
-        <div class="project-desc">Building one of the first structured benchmarks for evaluating code-mixed Bengali instruction-following in LLMs. This project aims to standardize evaluation for real-world Bangla usage and lay the foundation for scalable Bengali AI infrastructure — addressing a critical gap in low-resource South Asian language modeling.</div>
-        <div class="project-highlight">Low-Resource NLP · Bengali AI · LLM Evaluation · LoRA Adaptation (Planned)</div>
-        <div class="project-stack" style="margin-bottom:1.4rem;">
-          <span class="stack-tag new">HuggingFace Transformers</span><span class="stack-tag new">HuggingFace Datasets</span><span class="stack-tag">Python</span><span class="stack-tag">NumPy / Pandas</span><span class="stack-tag">OpenAI API</span><span class="stack-tag">Sentence Transformers</span><span class="stack-tag">Prompt Engineering</span><span class="stack-tag">LoRA / QLoRA</span><span class="stack-tag">FAISS / ChromaDB</span>
-        </div>
-        <div class="project-links" style="margin-top:auto;">
-          <span class="project-link-soon">⏳ In Development</span>
-          <span class="project-link-soon">GitHub Coming Soon</span>
-        </div>
+    <div class="project-card">
+      <div class="project-num">07</div>
+      <div class="project-title">Businelligence AI</div>
+      <div class="project-desc">Multi-agent SaaS platform that automates business workflows with LLM agents using tool calling and orchestrated task hand-offs. Delivered as a freemium web product with an embeddable chat widget and messaging integrations.</div>
+      <div class="project-highlight">Multi-Agent · Tool Calling · SaaS</div>
+      <div class="project-stack">
+        <span class="stack-tag">React</span><span class="stack-tag new">Supabase</span><span class="stack-tag">LLM APIs</span><span class="stack-tag">PostgreSQL</span>
+      </div>
+      <div class="project-links">
+        <a href="https://businelligence.ai" target="_blank" class="project-link-live">↗ Live App</a>
       </div>
     </div>
+
+    <div class="project-card">
+      <div class="project-num">08</div>
+      <div class="project-title">PharmaLens</div>
+      <div class="project-desc">Clinical research intelligence platform for pharma and health data teams. Turns an uploaded study dataset into LLM-generated clinical insights, automated descriptive statistics with outlier detection, and a one-click PDF report in under 60 seconds. Data processed locally — patient records never leave the client.</div>
+      <div class="project-highlight">Claude API · Privacy-First · 60s Reports</div>
+      <div class="project-stack">
+        <span class="stack-tag">React</span><span class="stack-tag">Claude API</span><span class="stack-tag new">Supabase</span><span class="stack-tag">Recharts</span><span class="stack-tag">Vercel</span>
+      </div>
+      <div class="project-links">
+        <span class="project-link-soon">⏳ In Testing</span>
+        <span class="project-link-soon">GitHub Coming Soon</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">09</div>
+      <div class="project-title">Circuit Copilot</div>
+      <div class="project-desc">Free platform helping thousands of EE and CS students understand circuits and basic electrical engineering. Features interactive circuit calculators, a hardware glossary, and curated learning paths. Built and run entirely as a public good, at no cost to learners.</div>
+      <div class="project-highlight">Founder · Free · Thousands of Students</div>
+      <div class="project-stack">
+        <span class="stack-tag">React</span><span class="stack-tag">Python</span><span class="stack-tag">Education AI</span>
+      </div>
+      <div class="project-links">
+        <a href="https://circuitcopilot.com" target="_blank" class="project-link-live">↗ Visit Platform</a>
+      </div>
+    </div>
+
+
 
   </div>
 </section>
@@ -582,7 +667,7 @@
         <div class="skill-row"><div class="skill-name">SQL / MySQL<span>Advanced</span></div><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
         <div class="skill-row"><div class="skill-name">Python / Flask APIs<span>Expert</span></div><div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div></div>
         <div class="skill-row"><div class="skill-name">Streamlit / Dashboards<span>Expert</span></div><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
-        <div class="skill-row"><div class="skill-name">Oracle EBS<span>Intermediate</span></div><div class="skill-bar-wrap"><div class="skill-bar" style="width:65%"></div></div></div>
+        <div class="skill-row"><div class="skill-name">SHAP / Explainable AI<span>Advanced</span></div><div class="skill-bar-wrap"><div class="skill-bar" style="width:84%"></div></div></div>
       </div>
     </div>
   </div>
@@ -668,6 +753,14 @@
         <div class="accom-icon">🥇</div>
         <div><div class="accom-title">Graduate Research Poster Winner — Spring 2024</div><div class="accom-desc">First place at Morgan State University's Spring 2024 Symposium for the HFRL-aligned Academic Advisor AI Agent, demonstrating how reinforcement learning improves student advising.</div></div>
       </div>
+      <div class="accom-card">
+        <div class="accom-icon">🥈</div>
+        <div><div class="accom-title">2nd Place — Morgan TechFest 2026 Tech Case Competition</div><div class="accom-desc">Second place for CareRoute, an AI staff-matching and scheduling engine designed for a nurse-led home-health agency, competing against graduate and undergraduate teams.</div></div>
+      </div>
+      <div class="accom-card">
+        <div class="accom-icon">✈️</div>
+        <div><div class="accom-title">Travel Award — AGU26 Conference</div><div class="accom-desc">ED Grant Travel Support Award ($2,000) from Morgan State University for presenting research at the AGU Annual Meeting, San Francisco, December 2026. Also received full travel sponsorship for the National HBCU Blockchain, FinTech & AI Conference, 2026.</div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -709,7 +802,7 @@
 <footer>
   <div><div class="footer-logo">REZOAN SULTAN</div><div class="footer-tagline">AI Engineer · Researcher · Builder</div></div>
   <ul class="footer-links">
-    <li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
+    <li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#research">Research</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
   </ul>
   <div class="footer-copy">© 2026 Rezoan Sultan. All rights reserved.</div>
 </footer>
