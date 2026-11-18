@@ -68,16 +68,32 @@
   .section-h2 { font-family: 'Rajdhani', sans-serif; font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 700; line-height: 1.1; max-width: 20ch; }
   .divider { width: calc(100% - 8rem); margin: 0 4rem; height: 1px; background: linear-gradient(to right, transparent, var(--border), transparent); }
 
-  #about { background: transparent; }
-  .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-top: 4rem; align-items: start; }
-  .about-text { color: var(--grey-light); line-height: 1.8; font-size: 1rem; }
+  #about { background: transparent; padding-bottom: 5rem; }
+  #about .section-h2 { max-width: 100%; }
+  .about-layout { margin-top: 2.5rem; width: 100%; }
+  .about-text { color: var(--grey-light); line-height: 1.8; font-size: 1rem; width: 100%; }
   .about-text p { margin-bottom: 1.2rem; }
-  .about-highlights { display: flex; flex-direction: column; gap: 1.2rem; }
-  .highlight-item { display: flex; gap: 1.2rem; align-items: flex-start; border: 1px solid var(--border); padding: 1.4rem 1.8rem; background: var(--card-bg); transition: all 0.3s; }
+  .about-text > div { width: 100%; }
+  .highlight-item { border: 1px solid var(--border); padding: 1.2rem 1.5rem; background: var(--card-bg); transition: all 0.3s; }
   .highlight-item:hover { border-color: var(--green); background: rgba(0,255,106,0.07); }
-  .highlight-icon { font-size: 1.6rem; flex-shrink: 0; }
-  .highlight-title { font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
-  .highlight-desc { color: var(--grey-light); font-size: 0.88rem; line-height: 1.6; }
+  .highlight-tag { font-family: 'Share Tech Mono', monospace; font-size: 0.58rem; letter-spacing: 0.18em; color: var(--green); text-transform: uppercase; border-left: 2px solid var(--green); padding-left: 0.6rem; margin-bottom: 0.5rem; display: block; }
+  .highlight-title { font-family: 'Rajdhani', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .highlight-desc { color: var(--grey-light); font-size: 0.85rem; line-height: 1.5; }
+
+  /* SKILL MAP */
+  .skillmap-wrap { margin-top: 4rem; width: calc(100% + 8rem); margin-left: -4rem; }
+  .skillmap-svg { width: 100%; height: auto; overflow: visible; display: block; }
+  .sm-spoke { stroke: rgba(0,255,106,0.22); stroke-width: 1.5; }
+  .sm-spoke-hl { stroke: rgba(0,255,106,0.6); stroke-width: 2; stroke-dasharray: 5 4; }
+  .sm-ring { fill: none; stroke: rgba(0,255,106,0.1); stroke-width: 1; }
+  .sm-center-ring { fill: rgba(0,20,8,0.9); stroke: var(--green); stroke-width: 2.5; filter: drop-shadow(0 0 22px rgba(0,255,106,0.5)); }
+  .sm-center-text { font-family: 'Space Mono', monospace; font-weight: 700; fill: var(--green); text-anchor: middle; dominant-baseline: middle; filter: drop-shadow(0 0 10px rgba(0,255,106,0.6)); }
+  .sm-node { cursor: default; }
+  .sm-node:hover circle { filter: drop-shadow(0 0 14px rgba(0,255,106,0.7)); }
+  .sm-label-box { fill: rgba(1,10,3,0.94); stroke: rgba(0,255,106,0.28); stroke-width: 1.5; transition: all 0.3s; }
+  .sm-node:hover .sm-label-box { stroke: rgba(0,255,106,0.75); fill: rgba(0,255,106,0.08); }
+  .sm-label-title { font-family: 'Rajdhani', sans-serif; font-weight: 700; fill: var(--white); text-anchor: middle; }
+  .sm-label-sub { font-family: 'Share Tech Mono', monospace; fill: var(--green); text-anchor: middle; }
 
   #experience { background: linear-gradient(180deg, transparent 0%, rgba(0,255,106,0.02) 50%, transparent 100%); }
   .timeline { margin-top: 4rem; }
@@ -242,6 +258,9 @@
   }
 
   @media (max-width: 900px) {
+    .skillmap-svg { max-width: 100%; }
+    .about-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+
     /* NAV */
     nav { padding: 1rem 1.5rem; }
     .nav-links { display: none; }
@@ -262,6 +281,7 @@
 
     /* ABOUT */
     .about-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .skillmap-wrap { width: calc(100% + 3rem); margin-left: -1.5rem; margin-top: 3rem; }
 
     /* EXPERIENCE */
     .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
@@ -297,6 +317,15 @@
     .badge { font-size: 0.58rem; padding: 0.25rem 0.6rem; }
     .hero-actions { flex-direction: column; gap: 0.8rem; }
     .btn-primary, .btn-ghost { text-align: center; }
+
+    /* On very small screens the radial SVG is too dense — replace with a simple grid list */
+    .skillmap-wrap { width: 100%; margin-left: 0; }
+    .skillmap-svg { display: none; }
+    .skillmap-mobile { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 0.5rem; }
+  }
+
+  @media (min-width: 481px) {
+    .skillmap-mobile { display: none; }
   }
 </style>
 </head>
@@ -375,7 +404,7 @@
   <div class="about-layout">
     <div class="about-text reveal">
       <p>I'm a Ph.D. candidate in Electrical &amp; Computer Engineering at Morgan State University and an NSF Research Trainee (2026). I build production-ready agentic AI systems — spanning LLM orchestration, RAG pipelines, trustworthy-AI evaluation, and edge-cloud cybersecurity.</p>
-      <p>My research bridges the lab and production: SHAP-grounded faithfulness evaluation of LLM explanations, physics-informed landslide early-warning ML from geotechnical sensors and LiDAR, and multi-agent SaaS with tool calling and async orchestration. Two papers accepted (AGU26, TRB 2027) with more in preparation.</p>
+      <p>My research bridges the lab and production: SHAP-grounded faithfulness evaluation of LLM explanations, physics-informed landslide early-warning ML from geotechnical sensors and LiDAR, and multi-agent SaaS with tool calling and async orchestration. Three papers published or accepted — including the <strong style="color:var(--green)">Best Paper Award</strong> at the National HBCU FinTech &amp; AI Conference 2026 — with more in preparation.</p>
       <p>I've shipped 20+ AI products end-to-end — from API design and vector retrieval to monitoring dashboards and UX handoff — and I'm the founder of Circuit Copilot, a free EE learning platform used by thousands of students.</p>
       <div style="margin-top:1.8rem; display:flex; gap:0.8rem; flex-wrap:wrap; align-items:center;">
         <a href="https://www.linkedin.com/in/rezoan-bin-sultan-bipu/" target="_blank" class="social-btn" title="LinkedIn">
@@ -388,29 +417,168 @@
         </a>
       </div>
     </div>
-    <div class="about-highlights reveal">
-      <div class="highlight-item">
-        <div class="highlight-icon">🤖</div>
-        <div><div class="highlight-title">Agentic LLM Systems</div><div class="highlight-desc">Planner/executor architectures with tool use, RAG, ChromaDB, and HFRL. Human-in-the-loop evals and telemetry for production reliability.</div></div>
+  </div>
+
+  <!-- SKILL MAP — full-width, no heading, no numbers, large spacious layout -->
+  <div class="skillmap-wrap reveal">
+    <!--
+      ViewBox: 1060 × 820  (unchanged — same canvas, smaller orbit = more room for labels)
+      Center: (530, 410)
+      Orbit radius: 184px  (was 230, reduced 20%)
+      Node circle r: 20px
+      Label box: 230×44px, name only
+      Label placed strictly OUTSIDE the orbit ring.
+      Each label box starts at node_center + (node_r + 20px gap) in the outward direction.
+
+      Node positions (orbit r=184):
+        top          (530, 226)   unit=(0,-1)
+        top-right    (660, 280)   unit=(+0.707,-0.707)
+        right        (714, 410)   unit=(+1,0)
+        bottom-right (660, 540)   unit=(+0.707,+0.707)
+        bottom       (530, 594)   unit=(0,+1)
+        bottom-left  (400, 540)   unit=(-0.707,+0.707)
+        left         (346, 410)   unit=(-1,0)
+        top-left     (400, 280)   unit=(-0.707,-0.707)
+
+      Label box placement rule (box 230w × 44h, center on spoke axis):
+        gap = node_r(20) + 20 = 40px beyond node center in unit direction
+        box_cx = node_cx + unit_x * (20+20+115) = node_cx + unit_x * 155  [115=half-width]
+        box_cy = node_cy + unit_y * (20+20+22)  = node_cy + unit_y * 62   [22=half-height]
+        rect x = box_cx - 115,  rect y = box_cy - 22
+
+        top:          box_cx=530, box_cy=226-62=164  → rect(415,142)
+        top-right:    box_cx=660+110=770, box_cy=280-44=236  → rect(655,214)
+        right:        box_cx=714+155=869, box_cy=410  → rect(754,388)
+        bottom-right: box_cx=660+110=770, box_cy=540+44=584  → rect(655,562)
+        bottom:       box_cx=530, box_cy=594+62=656  → rect(415,634)
+        bottom-left:  box_cx=400-155=245, box_cy=540+44=584  → rect(130,562)  ← shift right to fit
+        left:         box_cx=346-155=191, box_cy=410  → rect(76,388)  ← shift right to fit
+        top-left:     box_cx=400-110=290, box_cy=280-44=236  → rect(175,214)
+    -->
+    <svg class="skillmap-svg" viewBox="0 0 1060 820" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- Decorative rings -->
+      <circle cx="530" cy="410" r="104" class="sm-ring"/>
+      <circle cx="530" cy="410" r="184" class="sm-ring"/>
+
+      <!-- Spokes (center → node) -->
+      <line x1="530" y1="410" x2="530" y2="226" class="sm-spoke-hl"/>
+      <line x1="530" y1="410" x2="660" y2="280" class="sm-spoke"/>
+      <line x1="530" y1="410" x2="714" y2="410" class="sm-spoke"/>
+      <line x1="530" y1="410" x2="660" y2="540" class="sm-spoke"/>
+      <line x1="530" y1="410" x2="530" y2="594" class="sm-spoke"/>
+      <line x1="530" y1="410" x2="400" y2="540" class="sm-spoke"/>
+      <line x1="530" y1="410" x2="346" y2="410" class="sm-spoke"/>
+      <line x1="530" y1="410" x2="400" y2="280" class="sm-spoke"/>
+
+      <!-- Center circle -->
+      <circle cx="530" cy="410" r="60" class="sm-center-ring"/>
+      <text x="530" y="401" class="sm-center-text" font-size="15">SKILL</text>
+      <text x="530" y="422" class="sm-center-text" font-size="15">MAP</text>
+
+      <!-- TOP: Trustworthy AI & Fairness — label ABOVE -->
+      <g class="sm-node" transform="translate(530,226)">
+        <circle r="20" stroke="var(--green)" stroke-width="2.5" fill="rgba(0,30,12,0.98)" style="filter:drop-shadow(0 0 12px rgba(0,255,106,0.6))"/>
+        <rect x="-115" y="-106" width="230" height="44" rx="4" class="sm-label-box" stroke="rgba(0,255,106,0.6)" fill="rgba(0,255,106,0.07)"/>
+        <text x="0" y="-78" class="sm-label-title" font-size="15">Trustworthy AI &amp; Fairness</text>
+      </g>
+
+      <!-- TOP-RIGHT: AI-Powered Cybersecurity — label upper-right -->
+      <g class="sm-node" transform="translate(660,280)">
+        <circle r="20" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
+        <rect x="110" y="-66" width="230" height="44" rx="4" class="sm-label-box"/>
+        <text x="225" y="-38" class="sm-label-title" font-size="15">AI-Powered Cybersecurity</text>
+      </g>
+
+      <!-- RIGHT: Applied Machine Learning — label to the RIGHT -->
+      <g class="sm-node" transform="translate(714,410)">
+        <circle r="20" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
+        <rect x="40" y="-22" width="230" height="44" rx="4" class="sm-label-box"/>
+        <text x="155" y="6" class="sm-label-title" font-size="15">Applied Machine Learning</text>
+      </g>
+
+      <!-- BOTTOM-RIGHT: Computer Vision Applications — label lower-right -->
+      <g class="sm-node" transform="translate(660,540)">
+        <circle r="20" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
+        <rect x="110" y="22" width="230" height="44" rx="4" class="sm-label-box"/>
+        <text x="225" y="50" class="sm-label-title" font-size="15">Computer Vision Apps</text>
+      </g>
+
+      <!-- BOTTOM: Database & Vector Storage — label BELOW -->
+      <g class="sm-node" transform="translate(530,594)">
+        <circle r="20" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
+        <rect x="-115" y="40" width="230" height="44" rx="4" class="sm-label-box"/>
+        <text x="0" y="68" class="sm-label-title" font-size="15">Database &amp; Vector Storage</text>
+      </g>
+
+      <!-- BOTTOM-LEFT: UI/UX Design — label lower-left -->
+      <g class="sm-node" transform="translate(400,540)">
+        <circle r="20" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
+        <rect x="-340" y="22" width="230" height="44" rx="4" class="sm-label-box"/>
+        <text x="-225" y="50" class="sm-label-title" font-size="15">UI/UX Design</text>
+      </g>
+
+      <!-- LEFT: Agentic LLM Systems — label to the LEFT -->
+      <g class="sm-node" transform="translate(346,410)">
+        <circle r="20" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
+        <rect x="-270" y="-22" width="230" height="44" rx="4" class="sm-label-box"/>
+        <text x="-155" y="6" class="sm-label-title" font-size="15">Agentic LLM Systems</text>
+      </g>
+
+      <!-- TOP-LEFT: Geospatial & LiDAR ML — label upper-left -->
+      <g class="sm-node" transform="translate(400,280)">
+        <circle r="20" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
+        <rect x="-340" y="-66" width="230" height="44" rx="4" class="sm-label-box"/>
+        <text x="-225" y="-38" class="sm-label-title" font-size="15">Geospatial &amp; LiDAR ML</text>
+      </g>
+
+    </svg>
+
+    <!-- Mobile fallback: simple card list (shown only on < 480px) -->
+    <div class="skillmap-mobile">
+      <div class="highlight-item" style="border-color:rgba(0,255,106,0.4);background:rgba(0,255,106,0.06)">
+        <span class="highlight-tag">01</span>
+        <div class="highlight-title">Trustworthy AI &amp; Fairness</div>
+        <div class="highlight-desc">Best Paper Award · HBCU FinTech 2026</div>
       </div>
       <div class="highlight-item">
-        <div class="highlight-icon">🗄️</div>
-        <div><div class="highlight-title">Databases & Vector Storage</div><div class="highlight-desc">Supabase (PostgreSQL + Auth + Realtime) across production AI apps. ChromaDB for semantic vector search in RAG pipelines. SQL/MySQL for structured data.</div></div>
+        <span class="highlight-tag">02</span>
+        <div class="highlight-title">AI-Powered Cybersecurity</div>
+        <div class="highlight-desc">99.95% Accuracy · IDS + Phishing Detection</div>
       </div>
       <div class="highlight-item">
-        <div class="highlight-icon">👁️</div>
-        <div><div class="highlight-title">Computer Vision Pipelines</div><div class="highlight-desc">OpenCV, YOLO, DeepSORT for real-time traffic analysis. Batched async processing with ChromaDB-powered event retrieval.</div></div>
+        <span class="highlight-tag">03</span>
+        <div class="highlight-title">Applied Machine Learning</div>
+        <div class="highlight-desc">XGBoost · LSTM · Sensor Fusion</div>
       </div>
       <div class="highlight-item">
-        <div class="highlight-icon">🔐</div>
-        <div><div class="highlight-title">AI Cybersecurity Research</div><div class="highlight-desc">Built a unified IDS + phishing detection pipeline achieving 99.95% accuracy and 0.881 ROC-AUC. Expertise in flow-level feature engineering, adversarial ML threat modeling, and heuristic-vs-ML comparative evaluation frameworks.</div></div>
+        <span class="highlight-tag">04</span>
+        <div class="highlight-title">Computer Vision Applications</div>
+        <div class="highlight-desc">YOLO · DeepSORT · OpenCV</div>
       </div>
       <div class="highlight-item">
-        <div class="highlight-icon">🌍</div>
-        <div><div class="highlight-title">Multilingual & Bengali AI</div><div class="highlight-desc">Building one of the first structured benchmarks for code-mixed Bengali instruction-following in LLMs using HuggingFace Transformers and LoRA adaptation.</div></div>
+        <span class="highlight-tag">05</span>
+        <div class="highlight-title">Database &amp; Vector Storage</div>
+        <div class="highlight-desc">Supabase · ChromaDB · SQL</div>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-tag">06</span>
+        <div class="highlight-title">UI/UX Design</div>
+        <div class="highlight-desc">React · Tailwind · Figma · 20+ Apps</div>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-tag">07</span>
+        <div class="highlight-title">Agentic LLM Systems</div>
+        <div class="highlight-desc">RAG · Tool Use · HFRL · ChromaDB</div>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-tag">08</span>
+        <div class="highlight-title">Geospatial &amp; LiDAR ML</div>
+        <div class="highlight-desc">M3C2 · Sensor Fusion · Early Warning</div>
       </div>
     </div>
   </div>
+
 </section>
 
 <div class="divider"></div>
@@ -430,6 +598,15 @@
       </ul></div>
     </div>
     <div class="timeline-item">
+      <div><div class="timeline-date">Aug – Dec 2026</div><div class="timeline-org">Morgan State University</div><div class="timeline-loc">Baltimore, MD</div></div>
+      <div><div class="timeline-role">Teacher Assistant — EEGR 565: Machine Learning Applications</div><ul class="timeline-points">
+        <li>Assisted Dr. Kofi Nyarko in delivering Machine Learning Applications, a graduate-level course covering supervised/unsupervised learning, deep learning fundamentals, and applied AI pipelines</li>
+        <li>Held weekly office hours and provided one-on-one support to graduate students on assignments, project scoping, and debugging ML code (Python, scikit-learn, TensorFlow)</li>
+        <li>Designed and graded course assignments and lab exercises; provided detailed rubric-based feedback to reinforce conceptual and practical understanding</li>
+        <li>Mentored student project teams building end-to-end ML systems, advising on dataset selection, feature engineering, model selection, and evaluation methodology</li>
+      </ul></div>
+    </div>
+    <div class="timeline-item">
       <div><div class="timeline-date">May 2025 – Jul 2025</div><div class="timeline-org">Safety21 NUTC</div><div class="timeline-loc">Pittsburgh, PA</div></div>
       <div><div class="timeline-role">Research Intern</div><ul class="timeline-points">
         <li>Installing geotechnical sensors (soil moisture, water pressure, weather station) at a real-world highway landslide site for real-time risk monitoring</li>
@@ -442,7 +619,7 @@
       <div><div class="timeline-role">Research Assistant</div><ul class="timeline-points">
         <li>Research on agentic LLM systems (planner/executor, tool use, RAG, HFRL) and scalable backend infrastructure with human-in-the-loop evals</li>
         <li>ML research spanning computer vision and time-series modeling, feature engineering, and drift monitoring</li>
-        <li>Teaching Assistant for Machine Learning Applications (EEGR 565) under Dr. Kofi Nyarko</li>
+        <li>SHAP-grounded faithfulness evaluation of LLM explanations; fairness auditing in predictive credit risk systems</li>
       </ul></div>
     </div>
     <div class="timeline-item">
@@ -465,6 +642,15 @@
   <div class="research-grid reveal">
 
     <div class="pub-card">
+      <span class="pub-type">✓ Published · Best Paper Award 🏆</span>
+      <div class="pub-title">Fairness-Aware Credit Risk Modeling with SHAP Explainability and Demographic Fairness Audit</div>
+      <div class="pub-venue">National HBCU Blockchain, FinTech & AI Conference · 2026</div>
+      <div class="pub-authors">R. Sultan, M. Hossain</div>
+      <div class="pub-desc">XGBoost credit scoring with SHAP explainability and group-aware threshold mitigation on the UCI Default of Credit Card Clients dataset. Group-aware mitigation nearly eliminated the education-based false-positive-rate disparity.</div>
+      <div style="margin-top:0.4rem;"><a href="https://doi.org/10.68414/VJLR7181" target="_blank" style="font-family:'Share Tech Mono',monospace; font-size:0.68rem; color:var(--green); text-decoration:none; letter-spacing:0.05em;">DOI: 10.68414/VJLR7181 →</a></div>
+    </div>
+
+    <div class="pub-card">
       <span class="pub-type">✓ Accepted · Poster Presentation</span>
       <div class="pub-title">Physics-Informed Hydrological Sensor-Driven Instability Prediction with ML/DL Benchmarking and Consumer-Grade LiDAR Monitoring for Rainfall-Induced Landslide Early Warning</div>
       <div class="pub-venue">AGU Annual Meeting (AGU26) · San Francisco, CA · Dec 10, 2026 · Session NH43C</div>
@@ -478,15 +664,6 @@
       <div class="pub-venue">Transportation Research Board (TRB) 2027 Annual Meeting</div>
       <div class="pub-authors">R. Sultan, C. Mushambo, Z. Sheng, K. Nyarko</div>
       <div class="pub-desc">Multi-depth sensor fusion with XGBoost, LSTM and ablation studies on sensor placement. XGBoost reached R² = 0.70 and F1 = 0.77 on an independent field dataset; mid-depth (~30 cm) sensors proved most critical.</div>
-    </div>
-
-    <div class="pub-card">
-      <span class="pub-type">✓ Published · Best Paper Award 🏆</span>
-      <div class="pub-title">Fairness-Aware Credit Risk Modeling with SHAP Explainability and Demographic Fairness Audit</div>
-      <div class="pub-venue">National HBCU Blockchain, FinTech & AI Conference · 2026</div>
-      <div class="pub-authors">R. Sultan, M. Hossain</div>
-      <div class="pub-desc">XGBoost credit scoring with SHAP explainability and group-aware threshold mitigation on the UCI Default of Credit Card Clients dataset. Group-aware mitigation nearly eliminated the education-based false-positive-rate disparity.</div>
-      <div style="margin-top:0.4rem;"><a href="https://doi.org/10.68414/VJLR7181" target="_blank" style="font-family:'Share Tech Mono',monospace; font-size:0.68rem; color:var(--green); text-decoration:none; letter-spacing:0.05em;">DOI: 10.68414/VJLR7181 →</a></div>
     </div>
 
     <div class="pub-card">
