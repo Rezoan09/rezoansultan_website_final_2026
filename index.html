@@ -81,7 +81,7 @@
   .highlight-desc { color: var(--grey-light); font-size: 0.85rem; line-height: 1.5; }
 
   /* SKILL MAP */
-  .skillmap-wrap { margin-top: 4rem; width: calc(100% + 8rem); margin-left: -4rem; }
+  .skillmap-wrap { margin-top: 4rem; width: 50%; margin-left: auto; margin-right: auto; }
   .skillmap-svg { width: 100%; height: auto; overflow: visible; display: block; }
   .sm-spoke { stroke: rgba(0,255,106,0.22); stroke-width: 1.5; }
   .sm-spoke-hl { stroke: rgba(0,255,106,0.6); stroke-width: 2; stroke-dasharray: 5 4; }
@@ -367,7 +367,7 @@
   <div>
     <p class="hero-tag">Ph.D. Researcher · AI Engineer · Builder</p>
     <h1 class="hero-h1">Building<br><span class="accent">Intelligent</span><br>Systems</h1>
-    <p class="hero-sub">Ph.D. candidate building production-ready agentic AI · trustworthy-AI evaluation · physics-informed geohazard ML. NSF Research Trainee 2026. Two papers accepted (AGU26, TRB 2027).</p>
+    <p class="hero-sub">Ph.D. candidate building production-ready agentic AI · trustworthy-AI evaluation · physics-informed geohazard ML. NSF Research Trainee 2026. Three papers accepted (AGU26, TRB 2027).</p>
     <div class="hero-badges">
       <span class="badge">Cybersecurity</span>
       <span class="badge">Computer Vision</span>
@@ -422,114 +422,107 @@
   <!-- SKILL MAP — full-width, no heading, no numbers, large spacious layout -->
   <div class="skillmap-wrap reveal">
     <!--
-      ViewBox: 1060 × 820  (unchanged — same canvas, smaller orbit = more room for labels)
-      Center: (530, 410)
-      Orbit radius: 184px  (was 230, reduced 20%)
-      Node circle r: 20px
-      Label box: 230×44px, name only
-      Label placed strictly OUTSIDE the orbit ring.
-      Each label box starts at node_center + (node_r + 20px gap) in the outward direction.
+      ViewBox: 860 × 620, center (430,310)
+      Orbit r=147, node r=16, center circle r=52
+      Label box: 190×34, font 13px
+      Gap: 8px between node edge and label box
+      label_start = node_r(16) + gap(8) = 24px from node center
 
-      Node positions (orbit r=184):
-        top          (530, 226)   unit=(0,-1)
-        top-right    (660, 280)   unit=(+0.707,-0.707)
-        right        (714, 410)   unit=(+1,0)
-        bottom-right (660, 540)   unit=(+0.707,+0.707)
-        bottom       (530, 594)   unit=(0,+1)
-        bottom-left  (400, 540)   unit=(-0.707,+0.707)
-        left         (346, 410)   unit=(-1,0)
-        top-left     (400, 280)   unit=(-0.707,-0.707)
+      Node positions (orbit r=147 from center 430,310):
+        top          (430, 163)  unit (0,-1)
+        top-right    (534, 207)  unit (+.707,-.707)
+        right        (577, 310)  unit (+1, 0)
+        bottom-right (534, 413)  unit (+.707,+.707)
+        bottom       (430, 457)  unit (0,+1)
+        bottom-left  (326, 413)  unit (-.707,+.707)
+        left         (283, 310)  unit (-1, 0)
+        top-left     (326, 207)  unit (-.707,-.707)
 
-      Label box placement rule (box 230w × 44h, center on spoke axis):
-        gap = node_r(20) + 20 = 40px beyond node center in unit direction
-        box_cx = node_cx + unit_x * (20+20+115) = node_cx + unit_x * 155  [115=half-width]
-        box_cy = node_cy + unit_y * (20+20+22)  = node_cy + unit_y * 62   [22=half-height]
-        rect x = box_cx - 115,  rect y = box_cy - 22
-
-        top:          box_cx=530, box_cy=226-62=164  → rect(415,142)
-        top-right:    box_cx=660+110=770, box_cy=280-44=236  → rect(655,214)
-        right:        box_cx=714+155=869, box_cy=410  → rect(754,388)
-        bottom-right: box_cx=660+110=770, box_cy=540+44=584  → rect(655,562)
-        bottom:       box_cx=530, box_cy=594+62=656  → rect(415,634)
-        bottom-left:  box_cx=400-155=245, box_cy=540+44=584  → rect(130,562)  ← shift right to fit
-        left:         box_cx=346-155=191, box_cy=410  → rect(76,388)  ← shift right to fit
-        top-left:     box_cx=400-110=290, box_cy=280-44=236  → rect(175,214)
+      Label placement (box 190w×34h, hugs node outward, 8px gap):
+        TOP:          rect(-95, -(16+8+34)=-58, 190, 34)   text y=-41+17=-24  → y=-36
+        BOTTOM:       rect(-95, 24, 190, 34)                text y=24+24=48
+        RIGHT:        rect(24, -17, 190, 34)                text x=24+95=119, y=5
+        LEFT:         rect(-214, -17, 190, 34)              text x=-214+95=-119, y=5
+        TR:           rect(17, -58, 190, 34)                text x=17+95=112, y=-38
+        BR:           rect(17, 24, 190, 34)                 text x=112, y=44
+        BL:           rect(-207, 24, 190, 34)               text x=-207+95=-112, y=44
+        TL:           rect(-207, -58, 190, 34)              text x=-112, y=-38
     -->
-    <svg class="skillmap-svg" viewBox="0 0 1060 820" xmlns="http://www.w3.org/2000/svg">
+    <svg class="skillmap-svg" viewBox="0 0 860 620" xmlns="http://www.w3.org/2000/svg">
 
       <!-- Decorative rings -->
-      <circle cx="530" cy="410" r="104" class="sm-ring"/>
-      <circle cx="530" cy="410" r="184" class="sm-ring"/>
+      <circle cx="430" cy="310" r="84" class="sm-ring"/>
+      <circle cx="430" cy="310" r="147" class="sm-ring"/>
 
       <!-- Spokes (center → node) -->
-      <line x1="530" y1="410" x2="530" y2="226" class="sm-spoke-hl"/>
-      <line x1="530" y1="410" x2="660" y2="280" class="sm-spoke"/>
-      <line x1="530" y1="410" x2="714" y2="410" class="sm-spoke"/>
-      <line x1="530" y1="410" x2="660" y2="540" class="sm-spoke"/>
-      <line x1="530" y1="410" x2="530" y2="594" class="sm-spoke"/>
-      <line x1="530" y1="410" x2="400" y2="540" class="sm-spoke"/>
-      <line x1="530" y1="410" x2="346" y2="410" class="sm-spoke"/>
-      <line x1="530" y1="410" x2="400" y2="280" class="sm-spoke"/>
+      <line x1="430" y1="310" x2="430" y2="163" class="sm-spoke-hl"/>
+      <line x1="430" y1="310" x2="534" y2="207" class="sm-spoke"/>
+      <line x1="430" y1="310" x2="577" y2="310" class="sm-spoke"/>
+      <line x1="430" y1="310" x2="534" y2="413" class="sm-spoke"/>
+      <line x1="430" y1="310" x2="430" y2="457" class="sm-spoke"/>
+      <line x1="430" y1="310" x2="326" y2="413" class="sm-spoke"/>
+      <line x1="430" y1="310" x2="283" y2="310" class="sm-spoke"/>
+      <line x1="430" y1="310" x2="326" y2="207" class="sm-spoke"/>
 
       <!-- Center circle -->
-      <circle cx="530" cy="410" r="60" class="sm-center-ring"/>
-      <text x="530" y="401" class="sm-center-text" font-size="15">SKILL</text>
-      <text x="530" y="422" class="sm-center-text" font-size="15">MAP</text>
+      <circle cx="430" cy="310" r="52" class="sm-center-ring"/>
+      <text x="430" y="303" class="sm-center-text" font-size="13">SKILL</text>
+      <text x="430" y="320" class="sm-center-text" font-size="13">MAP</text>
 
-      <!-- TOP: Trustworthy AI & Fairness — label ABOVE -->
-      <g class="sm-node" transform="translate(530,226)">
-        <circle r="20" stroke="var(--green)" stroke-width="2.5" fill="rgba(0,30,12,0.98)" style="filter:drop-shadow(0 0 12px rgba(0,255,106,0.6))"/>
-        <rect x="-115" y="-106" width="230" height="44" rx="4" class="sm-label-box" stroke="rgba(0,255,106,0.6)" fill="rgba(0,255,106,0.07)"/>
-        <text x="0" y="-78" class="sm-label-title" font-size="15">Trustworthy AI &amp; Fairness</text>
+      <!-- TOP: Trustworthy AI & Fairness — label ABOVE, 8px gap -->
+      <g class="sm-node" transform="translate(430,163)">
+        <circle r="16" stroke="var(--green)" stroke-width="2.5" fill="rgba(0,30,12,0.98)" style="filter:drop-shadow(0 0 10px rgba(0,255,106,0.6))"/>
+        <rect x="-95" y="-58" width="190" height="34" rx="3" class="sm-label-box" stroke="rgba(0,255,106,0.6)" fill="rgba(0,255,106,0.07)"/>
+        <text x="0" y="-36" class="sm-label-title" font-size="13">Trustworthy AI &amp; Fairness</text>
       </g>
 
-      <!-- TOP-RIGHT: AI-Powered Cybersecurity — label upper-right -->
-      <g class="sm-node" transform="translate(660,280)">
-        <circle r="20" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
-        <rect x="110" y="-66" width="230" height="44" rx="4" class="sm-label-box"/>
-        <text x="225" y="-38" class="sm-label-title" font-size="15">AI-Powered Cybersecurity</text>
+      <!-- TOP-RIGHT: AI-Powered Cybersecurity — label upper-right, 8px gap -->
+      <g class="sm-node" transform="translate(534,207)">
+        <circle r="16" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
+        <rect x="17" y="-58" width="190" height="34" rx="3" class="sm-label-box"/>
+        <text x="112" y="-36" class="sm-label-title" font-size="13">AI-Powered Cybersecurity</text>
       </g>
 
-      <!-- RIGHT: Applied Machine Learning — label to the RIGHT -->
-      <g class="sm-node" transform="translate(714,410)">
-        <circle r="20" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
-        <rect x="40" y="-22" width="230" height="44" rx="4" class="sm-label-box"/>
-        <text x="155" y="6" class="sm-label-title" font-size="15">Applied Machine Learning</text>
+      <!-- RIGHT: Applied Machine Learning — label RIGHT, 8px gap -->
+      <g class="sm-node" transform="translate(577,310)">
+        <circle r="16" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
+        <rect x="24" y="-17" width="190" height="34" rx="3" class="sm-label-box"/>
+        <text x="119" y="5" class="sm-label-title" font-size="13">Applied Machine Learning</text>
       </g>
 
-      <!-- BOTTOM-RIGHT: Computer Vision Applications — label lower-right -->
-      <g class="sm-node" transform="translate(660,540)">
-        <circle r="20" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
-        <rect x="110" y="22" width="230" height="44" rx="4" class="sm-label-box"/>
-        <text x="225" y="50" class="sm-label-title" font-size="15">Computer Vision Apps</text>
+      <!-- BOTTOM-RIGHT: Computer Vision Apps — label lower-right, 8px gap -->
+      <g class="sm-node" transform="translate(534,413)">
+        <circle r="16" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
+        <rect x="17" y="24" width="190" height="34" rx="3" class="sm-label-box"/>
+        <text x="112" y="46" class="sm-label-title" font-size="13">Computer Vision Apps</text>
       </g>
 
-      <!-- BOTTOM: Database & Vector Storage — label BELOW -->
-      <g class="sm-node" transform="translate(530,594)">
-        <circle r="20" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
-        <rect x="-115" y="40" width="230" height="44" rx="4" class="sm-label-box"/>
-        <text x="0" y="68" class="sm-label-title" font-size="15">Database &amp; Vector Storage</text>
+      <!-- BOTTOM: Database & Vector Storage — label BELOW, 8px gap -->
+      <g class="sm-node" transform="translate(430,457)">
+        <circle r="16" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
+        <rect x="-95" y="24" width="190" height="34" rx="3" class="sm-label-box"/>
+        <text x="0" y="46" class="sm-label-title" font-size="13">Database &amp; Vector Storage</text>
       </g>
 
-      <!-- BOTTOM-LEFT: UI/UX Design — label lower-left -->
-      <g class="sm-node" transform="translate(400,540)">
-        <circle r="20" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
-        <rect x="-340" y="22" width="230" height="44" rx="4" class="sm-label-box"/>
-        <text x="-225" y="50" class="sm-label-title" font-size="15">UI/UX Design</text>
+      <!-- BOTTOM-LEFT: UI/UX Design — label lower-left, 8px gap -->
+      <g class="sm-node" transform="translate(326,413)">
+        <circle r="16" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
+        <rect x="-207" y="24" width="190" height="34" rx="3" class="sm-label-box"/>
+        <text x="-112" y="46" class="sm-label-title" font-size="13">UI/UX Design</text>
       </g>
 
-      <!-- LEFT: Agentic LLM Systems — label to the LEFT -->
-      <g class="sm-node" transform="translate(346,410)">
-        <circle r="20" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
-        <rect x="-270" y="-22" width="230" height="44" rx="4" class="sm-label-box"/>
-        <text x="-155" y="6" class="sm-label-title" font-size="15">Agentic LLM Systems</text>
+      <!-- LEFT: Agentic LLM Systems — label LEFT, 8px gap -->
+      <g class="sm-node" transform="translate(283,310)">
+        <circle r="16" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
+        <rect x="-214" y="-17" width="190" height="34" rx="3" class="sm-label-box"/>
+        <text x="-119" y="5" class="sm-label-title" font-size="13">Agentic LLM Systems</text>
       </g>
 
-      <!-- TOP-LEFT: Geospatial & LiDAR ML — label upper-left -->
-      <g class="sm-node" transform="translate(400,280)">
-        <circle r="20" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
-        <rect x="-340" y="-66" width="230" height="44" rx="4" class="sm-label-box"/>
-        <text x="-225" y="-38" class="sm-label-title" font-size="15">Geospatial &amp; LiDAR ML</text>
+      <!-- TOP-LEFT: Geospatial & LiDAR ML — label upper-left, 8px gap -->
+      <g class="sm-node" transform="translate(326,207)">
+        <circle r="16" stroke="rgba(0,255,106,0.7)" stroke-width="2" fill="rgba(0,20,8,0.95)"/>
+        <rect x="-207" y="-58" width="190" height="34" rx="3" class="sm-label-box"/>
+        <text x="-112" y="-36" class="sm-label-title" font-size="13">Geospatial &amp; LiDAR ML</text>
       </g>
 
     </svg>
